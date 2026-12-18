@@ -1,0 +1,31 @@
+# /etc/astradb/astrad.conf  (root:astrad 0640)
+
+db = /var/lib/astradb/site.adb
+key_file = /etc/astradb/db.key
+
+# php-fpm on the same machine talks over this socket
+listen = unix:/run/astrad/astrad.sock
+
+# other machines: tls only
+# listen = tcp:10.0.0.5:7420
+# tls_cert = /etc/astradb/tls/server.crt
+# tls_key = /etc/astradb/tls/server.key
+# tls_ca = /etc/astradb/tls/ca.crt
+
+user_token_file = /etc/astradb/user.token
+admin_token_file = /etc/astradb/admin.token
+
+# replication: list the other servers, not this one
+# replica_token_file = /etc/astradb/replica.token
+# peers = tcp:10.0.0.6:7420
+# role = primary
+# sync_replicas = 1
+# sync_timeout_ms = 2000
+
+# log_dir = /var/lib/astradb/site.adb-log
+# log_keep_mb = 1024
+# read_handles = 32
+# max_conns = 1024
+# idle_timeout_s = 600
+# read_hold_s = 60
+# request_mem_mb = 1024

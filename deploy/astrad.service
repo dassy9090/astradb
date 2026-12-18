@@ -1,0 +1,33 @@
+[Unit]
+Description=AstraDB server
+After=network.target
+
+[Service]
+User=astrad
+Group=astrad
+ExecStart=/usr/local/bin/astrad /etc/astradb/astrad.conf
+Restart=on-failure
+RestartSec=2
+RuntimeDirectory=astrad
+RuntimeDirectoryMode=0750
+UMask=0077
+LimitNOFILE=65536
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/astradb
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
